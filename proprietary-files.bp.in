@@ -26,6 +26,18 @@ android_app_import {
     product_specific: true,
 }
 
+android_app_import {
+    name: "OnePlusGallery",
+    owner: "oneplus",
+    apk: "proprietary/product/priv-app/OnePlusGallery/OnePlusGallery.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    product_specific: true,
+}
+
 cc_prebuilt_library_shared {
     name: "prebuilt_libCameraMDMHelper@2.0",
     owner: "oneplus",
