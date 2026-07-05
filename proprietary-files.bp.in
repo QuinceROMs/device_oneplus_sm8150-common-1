@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+// Hand-maintained definitions appended by extract-files.py.
+
+android_app_import {
+    name: "DTSXULTRA",
+    owner: "oneplus",
+    apk: "proprietary/system/priv-app/DTSXULTRA/DTSXULTRA.apk",
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+}

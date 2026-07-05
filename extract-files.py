@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import tempfile
+from pathlib import Path
+from shutil import copy2
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -16,6 +20,7 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from extract_utils.utils import file_path_sha1
 
 namespace_imports = [
     'device/oneplus/sm8150-common',
@@ -62,6 +67,8 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/PowerOffAlarm.patch'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
+    'system/etc/permissions/privapp-permissions-dtsxultra.xml': blob_fixup()
+        .regex_replace('MODIFY_AUDIO_SETTINGS_PRIVILEGED', 'MODIFY_AUDIO_ROUTING'),
     'system_ext/framework/oplus-ims-ext.jar': blob_fixup()
         .apktool_patch('blob-patches/oplus-ims-ext.patch'),
     'system_ext/lib64/libwfdnative.so': blob_fixup()
@@ -93,13 +100,59 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2_1.so')
 }  # fmt: skip
 
-module = ExtractUtilsModule(
+# Keep locally built audio components across stock extractions.
+AUDIO_PREBUILTS = (
+    'system/priv-app/DTSXULTRA/DTSXULTRA.apk',
+)
+
+
+class Sm8150CommonModule(ExtractUtilsModule):
+    def parse(self, regenerate, section):
+        super().parse(regenerate, section)
+        pins = {
+            f.dst: f.hash for group in self.proprietary_files
+            for f in group.file_list.all_files if f.dst in AUDIO_PREBUILTS
+        }
+        self.audio_prebuilts = []
+        for dst in AUDIO_PREBUILTS:
+            if not pins.get(dst):
+                raise SystemExit(f'Pin {dst} in proprietary-files.txt')
+            src = Path(self.vendor_path, 'proprietary', dst)
+            if not src.is_file() or file_path_sha1(src) != pins[dst]:
+                raise SystemExit(f'Restore the pinned prebuilt at {src}')
+            self.audio_prebuilts.append(src)
+
+    def cleanup(self, skip_firmware=False):
+        with tempfile.TemporaryDirectory() as backup:
+            for src in self.audio_prebuilts:
+                copy2(src, backup)
+            try:
+                super().cleanup(skip_firmware)
+            finally:
+                for src in self.audio_prebuilts:
+                    src.parent.mkdir(parents=True, exist_ok=True)
+                    copy2(Path(backup, src.name), src)
+
+    def process_file(self, file, *args, **kwargs):
+        if file.dst in AUDIO_PREBUILTS:
+            return True
+        return super().process_file(file, *args, **kwargs)
+
+
+module = Sm8150CommonModule(
     'sm8150-common',
     'oneplus',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+
+
+def add_custom_modules(ctx, packages_ctx):
+    ctx.bp_out.write(Path(__file__).with_name('proprietary-files.bp.in').read_text())
+
+
+module.proprietary_files[0].add_post_makefile_generation_fn(add_custom_modules)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)

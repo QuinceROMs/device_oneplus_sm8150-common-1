@@ -1,0 +1,60 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -2,4 +2,6 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="com.shadov.dtsx" platformBuildVersionCode="36" platformBuildVersionName="16">
+     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
++    <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING"/>
++    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+@@ -9,4 +11,9 @@
+     <uses-permission android:name="com.shadov.dtsx.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+     <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="DTS:X Ultra" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@android:style/Theme.Material.NoActionBar">
++        <receiver android:exported="false" android:name="com.shadov.dtsx.MusicSessions$Boot">
++            <intent-filter>
++                <action android:name="android.intent.action.BOOT_COMPLETED"/>
++            </intent-filter>
++        </receiver>
+         <activity android:exported="true" android:name="com.shadov.dtsx.MainActivity">
+             <intent-filter>
+--- a/smali_classes2/com/shadov/dtsx/DtsService.smali
++++ b/smali_classes2/com/shadov/dtsx/DtsService.smali
+@@ -71,4 +71,6 @@
+
+ # instance fields
++.field private musicSessions:Lcom/shadov/dtsx/MusicSessions;
++
+ .field private ctrl:Lcom/shadov/dtsx/engine/DtsController;
+
+@@ -623,4 +625,10 @@
+     invoke-direct {p0}, Lcom/shadov/dtsx/DtsService;->registerRouteCallback()V
+
++    new-instance v0, Lcom/shadov/dtsx/MusicSessions;
++
++    invoke-direct {v0, p0}, Lcom/shadov/dtsx/MusicSessions;-><init>(Landroid/content/Context;)V
++
++    iput-object v0, p0, Lcom/shadov/dtsx/DtsService;->musicSessions:Lcom/shadov/dtsx/MusicSessions;
++
+     return-void
+ .end method
+@@ -629,4 +637,11 @@
+     .locals 4
+
++    iget-object v0, p0, Lcom/shadov/dtsx/DtsService;->musicSessions:Lcom/shadov/dtsx/MusicSessions;
++
++    if-eqz v0, :no_sessions
++
++    invoke-virtual {v0}, Lcom/shadov/dtsx/MusicSessions;->close()V
++
++    :no_sessions
+     .line 88
+     iget-object v0, p0, Lcom/shadov/dtsx/DtsService;->deviceCb:Landroid/media/AudioDeviceCallback;
+--- a/smali_classes2/com/shadov/dtsx/engine/MasterState.smali
++++ b/smali_classes2/com/shadov/dtsx/engine/MasterState.smali
+@@ -88,5 +88,5 @@
+     const-string v0, "master"
+
+-    const/4 v1, 0x1
++    const/4 v1, 0x0
+
+     invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
