@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from pathlib import Path
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -62,6 +64,10 @@ blob_fixups: blob_fixups_user_type = {
         .apktool_patch('blob-patches/PowerOffAlarm.patch'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
+    'system/etc/permissions/privapp-permissions-dtsxultra.xml': blob_fixup()
+        .regex_replace('MODIFY_AUDIO_SETTINGS_PRIVILEGED', 'MODIFY_AUDIO_ROUTING'),
+    'system/priv-app/DTSXULTRA/DTSXULTRA.apk': blob_fixup()
+        .patch_file('blob-patches/dtsx/patch.py'),
     'system_ext/framework/oplus-ims-ext.jar': blob_fixup()
         .apktool_patch('blob-patches/oplus-ims-ext.patch'),
     'system_ext/lib64/libwfdnative.so': blob_fixup()
@@ -100,6 +106,13 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+
+
+def add_custom_modules(ctx, packages_ctx):
+    ctx.bp_out.write(Path(__file__).with_name('proprietary-files.bp.in').read_text())
+
+
+module.proprietary_files[0].add_post_makefile_generation_fn(add_custom_modules)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
