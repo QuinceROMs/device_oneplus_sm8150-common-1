@@ -155,7 +155,6 @@ persist.vendor.audio.spatializer.speaker_enabled=false
 
 # Dolby Codec2
 vendor.audio.c2.preferred=true
-debug.c2.use_dmabufheaps=1
 vendor.qc2audio.suspend.enabled=true
 vendor.qc2audio.per_frame.flac.dec.enabled=true
 
