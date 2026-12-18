@@ -163,7 +163,7 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshims_fingerprint.oplus.so'),
     'odm/etc/vintf/manifest/manifest_oplus_fingerprint.xml': blob_fixup()
         .patch_file('blob-patches/manifest_oplus_fingerprint.patch'),
-    ('odm/lib/liba2dpoffload.so', 'odm/lib/libaudioEngineerTest.so', 'vendor/lib/hw/sound_trigger.primary.msmnile.so', 'vendor/lib/libhdmipassthru.so', 'vendor/lib/libssrec.so'): blob_fixup()
+    ('odm/lib/liba2dpoffload.so', 'odm/lib/libaudioEngineerTest.so', 'vendor/lib/libhdmipassthru.so', 'vendor/lib/libssrec.so'): blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
@@ -219,17 +219,18 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/btaudio_offload_if.so': blob_fixup()
         .binary_regex_replace(QTI_OPEN, b'oneplus_open_a2dp_session'.ljust(len(QTI_OPEN), b'\x00'))
         .add_needed('liboneplus_a2dp_session.so'),
-    'vendor/lib/hw/sound_trigger.primary.msmnile.so': blob_fixup()
-        .binary_regex_replace(b'/vendor/lib/hw\x00', b'/odm/lib/hw\x00\x00\x00\x00'),
     ('vendor/lib64/libadsprpc.so', 'vendor/lib64/libsdsprpc.so'): blob_fixup()
         .call(fix_fastrpc_close, need_tmp_dir=False),
     'vendor/lib64/libdpps.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2_1.so')
 }  # fmt: skip
 
+
 # Keep locally built audio components across stock extractions.
 AUDIO_PREBUILTS = (
     'system/priv-app/DTSXULTRA/DTSXULTRA.apk',
+    'vendor/bin/hw/android.hardware.audio.service.msmnile',
+    'vendor/lib/hw/sound_trigger.primary.msmnile.so',
 )
 
 
