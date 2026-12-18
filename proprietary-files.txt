@@ -1226,11 +1226,11 @@ vendor/etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc
 vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so
 
 # Umbra
-system/etc/permissions/privapp-permissions-com.shadov.umbra.xml|f7edbf384ddaf49ff6f5149f4a754844128b3ff9
+system/etc/permissions/privapp-permissions-com.shadov.umbra.xml|13d44ad6373aa467926036a73e807b5f12cbdb95
 system/etc/sysconfig/config-com.shadov.umbra.xml|8d1ff5d34ef410fbfa05fe533108a9ae396ed4a9
--system/priv-app/UmbraControl/UmbraControl.apk;PRESIGNED;SKIPAPKCHECKS|0a9cf883c2c0550d5ba2fbaed6722eee4efb6ceb
--vendor/lib/soundfx/libumbra.so;DISABLE_CHECKELF|d336aad9e463faf91731baa42ef34915eb88ca5e
--vendor/lib64/soundfx/libumbra.so;DISABLE_CHECKELF|dc0160220cf221caef66e0c479ab828f4c775952
+-system/priv-app/UmbraControl/UmbraControl.apk;PRESIGNED;SKIPAPKCHECKS|40a9cf9a8472d62decc92eb31a11f72c3c1d46e5
+-vendor/lib/soundfx/libumbra.so;DISABLE_CHECKELF|b84fa973ac98c7668ae79d0b84355555ca24036d
+-vendor/lib64/soundfx/libumbra.so;DISABLE_CHECKELF|85c6b99c2070441a7f929e558de0d908058f5a7a
 
 # VPP
 odm/etc/tunings.txt
