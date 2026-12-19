@@ -156,14 +156,12 @@ def fix_fastrpc_close(ctx, file, file_path: str, *, tmp_dir=None):
     target.write_bytes(data)
 
 
-QTI_OPEN = b'_ZN6vendor3qti9btoffload4V2_121audio_stream_open_qtiEv'
-
 blob_fixups: blob_fixups_user_type = {
     'odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service': blob_fixup()
         .add_needed('libshims_fingerprint.oplus.so'),
     'odm/etc/vintf/manifest/manifest_oplus_fingerprint.xml': blob_fixup()
         .patch_file('blob-patches/manifest_oplus_fingerprint.patch'),
-    ('odm/lib/liba2dpoffload.so', 'odm/lib/libaudioEngineerTest.so', 'vendor/lib/libhdmipassthru.so', 'vendor/lib/libssrec.so'): blob_fixup()
+    ('odm/lib/libaudioEngineerTest.so', 'vendor/lib/libhdmipassthru.so', 'vendor/lib/libssrec.so'): blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
@@ -216,9 +214,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/wfdconfig.xml': blob_fixup()
         .regex_replace('<AudioStreamInSuspend>0</AudioStreamInSuspend>', '<AudioStreamInSuspend>1</AudioStreamInSuspend>')
         .regex_replace('<HID>0</HID>', '<HID>1</HID>'),
-    'vendor/lib/btaudio_offload_if.so': blob_fixup()
-        .binary_regex_replace(QTI_OPEN, b'oneplus_open_a2dp_session'.ljust(len(QTI_OPEN), b'\x00'))
-        .add_needed('liboneplus_a2dp_session.so'),
     ('vendor/lib64/libadsprpc.so', 'vendor/lib64/libsdsprpc.so'): blob_fixup()
         .call(fix_fastrpc_close, need_tmp_dir=False),
     'vendor/lib64/libdpps.so': blob_fixup()
@@ -229,6 +224,8 @@ blob_fixups: blob_fixups_user_type = {
 # Keep locally built audio components across stock extractions.
 AUDIO_PREBUILTS = (
     'system/priv-app/DTSXULTRA/DTSXULTRA.apk',
+    'odm/lib/liba2dpoffload.so',
+    'vendor/lib/btaudio_offload_if.so',
     'vendor/bin/hw/android.hardware.audio.service.msmnile',
     'vendor/lib/hw/sound_trigger.primary.msmnile.so',
 )
