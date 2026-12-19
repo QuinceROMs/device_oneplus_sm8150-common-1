@@ -1,0 +1,111 @@
+--- a/media_profiles_vendor.xml
++++ b/media_profiles_vendor.xml
+@@ -111,17 +111,17 @@
+     <EncoderProfile quality="high" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="42000000"
+              width="3840"
+              height="2160"
+              frameRate="30" />
+
+       <Audio codec="aac"
+-             bitRate="156000"
++             bitRate="192000"
+              sampleRate="48000"
+              channels="2" />
+     </EncoderProfile>
+
+     <EncoderProfile quality="qvga" fileFormat="mp4" duration="60">
+       <Video codec="h264"
+              bitRate="512000"
+              width="320"
+@@ -163,17 +163,17 @@
+     <EncoderProfile quality="720p" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="14000000"
+              width="1280"
+              height="720"
+              frameRate="30" />
+
+       <Audio codec="aac"
+-             bitRate="156000"
++             bitRate="192000"
+              sampleRate="48000"
+              channels="2" />
+     </EncoderProfile>
+
+     <EncoderProfile quality="1080p" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="20000000"
+              width="1920"
+@@ -228,17 +228,17 @@
+     <EncoderProfile quality="2160p" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+             bitRate="42000000"
+             width="3840"
+             height="2160"
+             frameRate="30" />
+
+       <Audio codec="aac"
+-            bitRate="156000"
++            bitRate="192000"
+             sampleRate="48000"
+             channels="2" />
+     </EncoderProfile>
+
+     <EncoderProfile quality="qcif" fileFormat="3gp" duration="30">
+       <Video codec="h264"
+              bitRate="192000"
+              width="176"
+@@ -529,17 +529,17 @@
+     <EncoderProfile quality="high" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="20000000"
+              width="1920"
+              height="1080"
+              frameRate="30" />
+
+       <Audio codec="aac"
+-             bitRate="156000"
++             bitRate="192000"
+              sampleRate="48000"
+              channels="2" />
+     </EncoderProfile>
+
+     <EncoderProfile quality="qvga" fileFormat="mp4" duration="60">
+       <Video codec="h264"
+              bitRate="512000"
+              width="320"
+@@ -581,30 +581,30 @@
+     <EncoderProfile quality="720p" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="14000000"
+              width="1280"
+              height="720"
+              frameRate="30" />
+
+       <Audio codec="aac"
+-             bitRate="156000"
++             bitRate="192000"
+              sampleRate="48000"
+              channels="2" />
+     </EncoderProfile>
+
+     <EncoderProfile quality="1080p" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="20000000"
+              width="1920"
+              height="1080"
+              frameRate="30" />
+
+       <Audio codec="aac"
+-             bitRate="156000"
++             bitRate="192000"
+              sampleRate="48000"
+              channels="2" />
+     </EncoderProfile>
+ <!--
+     <EncoderProfile quality="qhd" fileFormat="mp4" duration="30">
+       <Video codec="h264"
+              bitRate="42000000"
+              width="2560"
