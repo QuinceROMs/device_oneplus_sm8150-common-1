@@ -176,6 +176,7 @@ blob_fixups: blob_fixups_user_type = {
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
     'product/priv-app/OnePlusCamera/OnePlusCamera.apk': apktool_patch_dex('blob-patches/OnePlusCamera.patch'),
+    'product/priv-app/OnePlusCameraService/OnePlusCameraService.apk': apktool_patch_dex('blob-patches/OnePlusCameraService.patch'),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system/etc/permissions/privapp-permissions-dtsxultra.xml': blob_fixup()
