@@ -88,6 +88,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
 
+$(call soong_config_set,bluetooth,a2dp_sbc_encoder_sample_rates,44100$(comma)48000)
+$(call soong_config_set,bluetooth,a2dp_sbc_encoder_channel_modes,MONO$(comma)JOINT_STEREO$(comma)DUAL)
+
 # Boot control
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
