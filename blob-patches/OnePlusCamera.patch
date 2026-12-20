@@ -79,6 +79,28 @@
  
      :cond_9
      iget-object v0, v1, Lcom/oneplus/camera/hardware/camera2/wrappers/OPNormalCamcorderImpl;->disablePreviewFrameCallbackHandle:Lcom/oneplus/base/Handle;
+--- a/smali_classes2/com/oneplus/camera/pictureprocessing/LegacyPictureProcessingService.smali
++++ b/smali_classes2/com/oneplus/camera/pictureprocessing/LegacyPictureProcessingService.smali
+@@ -1043,3 +1043,19 @@
+     .line 306
+     :cond_0
++    invoke-static {}, Lcom/oneplus/base/HardwarePlatform;->getCurrent()Lcom/oneplus/base/HardwarePlatform;
++    move-result-object v1
++
++    sget-object v2, Lcom/oneplus/base/HardwarePlatform;->SM8150:Lcom/oneplus/base/HardwarePlatform;
++    if-ne v1, v2, :open_legacy
++
++    const-string v1, "OPCamera2Core.DisableAppPictureProcessing"
++    invoke-static {v1}, Lcom/oneplus/util/Feature;->create(Ljava/lang/String;)Lcom/oneplus/util/Feature;
++    move-result-object v1
++
++    invoke-virtual {v1}, Lcom/oneplus/util/Feature;->isTrue()Z
++    move-result v1
++    if-eqz v1, :open_legacy
++    return-void
++
++    :open_legacy
+     iget-object v1, p0, Lcom/oneplus/camera/pictureprocessing/LegacyPictureProcessingService;->TAG:Ljava/lang/String;
 --- a/smali_classes2/com/oneplus/camera/ui/ThumbnailIconImpl.smali
 +++ b/smali_classes2/com/oneplus/camera/ui/ThumbnailIconImpl.smali
 @@ -457,7 +457,7 @@
