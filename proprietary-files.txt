@@ -1196,6 +1196,14 @@ odm/firmware/tp/19861/LIMIT_SY761_OFILM_NEW.img
 odm/firmware/tp/19861/LIMIT_SY761_SAMSUNG.img
 odm/firmware/tp/19861/LIMIT_SY761_SAMSUNG_NEW.img
 
+# Touchscreen firmware - OnePlus 7T (19863) from GM1901_11_H.41
+odm/firmware/tp/19863/FW_S3706_SAMSUNG.img|87d2b4b1d3f3af29746fd07f1ae2b553d2f0e624
+odm/firmware/tp/19863/FW_S3706_SAMSUNG_FAE.img|36eb1608eb454e6061e794103bd73f6e0cf3d6ab
+odm/firmware/tp/19863/FW_S3706_SAMSUNG_NEW.img|281793a388b6d5caca712c63d3205746ffdfe8f9
+odm/firmware/tp/19863/FW_S3706_SAMSUNG_NEW_FAE.img|8b1aac444f1bfd672d026cf5077255cc18490748
+odm/firmware/tp/19863/LIMIT_S3706_SAMSUNG.img|4ad07384e45878f555a93431919c3851170ce7d6
+odm/firmware/tp/19863/LIMIT_S3706_SAMSUNG_NEW.img|e10b07fa22f57a5ec9f302772466715c6cc67280
+
 # Trusted Execution Environment connector
 vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service
 vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc
