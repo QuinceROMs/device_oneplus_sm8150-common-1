@@ -1199,6 +1199,10 @@ odm/firmware/tp/19861/LIMIT_SY761_OFILM_NEW.img
 odm/firmware/tp/19861/LIMIT_SY761_SAMSUNG.img
 odm/firmware/tp/19861/LIMIT_SY761_SAMSUNG_NEW.img
 
+# Touchscreen firmware - OnePlus 7T Pro 5G (19861) from OnePlus 7 EEA 11.0.9.1
+vendor/firmware/tp/FW_19861_SY761.bin|c216f2589334f1d8bbd8d3486682188cc73e6e9f
+vendor/firmware/tp/FW_19861_SY761_NEW.bin|b0588c69f19b9563a994882eaf601ea6f4937872
+
 # Touchscreen firmware - OnePlus 7T (19863) from GM1901_11_H.41
 odm/firmware/tp/19863/FW_S3706_SAMSUNG.img|87d2b4b1d3f3af29746fd07f1ae2b553d2f0e624
 odm/firmware/tp/19863/FW_S3706_SAMSUNG_FAE.img|36eb1608eb454e6061e794103bd73f6e0cf3d6ab
