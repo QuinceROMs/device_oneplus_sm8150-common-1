@@ -335,6 +335,9 @@ odm/firmware/fastchg/18865/oplus_vooc_fw.bin
 odm/firmware/fastchg/19801/oplus_vooc_fw.bin
 odm/firmware/fastchg/19863/oplus_vooc_fw.bin
 
+# Charger firmware - OnePlus 7T Pro 5G (19861) from GM1901_11_H.41
+odm/firmware/fastchg/19861/oplus_vooc_fw.bin|9f33c123a23a128c760336d42f313e822122ccda
+
 # CNE
 vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_symlink
 vendor/bin/cnd
