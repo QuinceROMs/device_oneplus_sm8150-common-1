@@ -15,6 +15,9 @@ on fs
     # OTG
     write /sys/class/oplus_chg/usb/otg_switch 1
 
+    # Restart warm on a long power key press to keep the ramoops log
+    write /proc/kpdpwr 1
+
 on zygote-start
     start statsd
 
