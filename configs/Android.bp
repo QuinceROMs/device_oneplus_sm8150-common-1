@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+
+python_binary_host {
+    name: "sm8150-filter-powerhint",
+    main: "filter_powerhint.py",
+    srcs: ["filter_powerhint.py"],
+}
+
+genrule {
+    name: "sm8150-powerhint-filtered",
+    tools: ["sm8150-filter-powerhint"],
+    srcs: ["powerhint.json"],
+    out: ["powerhint-filtered.json"],
+    cmd: "$(location sm8150-filter-powerhint) $(in) > $(out)",
+}
+
+prebuilt_etc {
+    name: "sm8150-powerhint",
+    vendor: true,
+    filename: "powerhint.json",
+    src: select(soong_config_variable("oneplus_sm8150", "neptune_kernel"), {
+        true: ":sm8150-powerhint-filtered",
+        default: "powerhint.json",
+    }),
+}
