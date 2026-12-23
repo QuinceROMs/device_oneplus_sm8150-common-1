@@ -14,18 +14,42 @@
  * limitations under the License.
  */
 
+#include <android-base/file.h>
 #include <android/hardware/sensors/2.1/ISensors.h>
 #include <hidl/HidlTransportSupport.h>
 #include <log/log.h>
 #include <utils/StrongPointer.h>
+
+#include <string>
+
 #include "HalProxy.h"
 
+using android::base::ReadFileToString;
+using android::base::WriteStringToFile;
 using android::hardware::configureRpcThreadpool;
 using android::hardware::joinRpcThreadpool;
 using android::hardware::sensors::V2_1::ISensors;
 using android::hardware::sensors::V2_1::implementation::HalProxyV2_1;
 
+// sensors.ssc.so waits 30 seconds for every sensor on this list and never removes one. The
+// registry service is not a sensor, but a late reply from it can get recorded as one.
+static void dropRegistryFromSensorsList() {
+    static const std::string kPath = "/mnt/vendor/persist/sensors/sensors_list.txt";
+    static const std::string kEntry = "registry\n";
+
+    std::string list;
+    if (!ReadFileToString(kPath, &list)) return;
+
+    const size_t pos = ("\n" + list).find("\n" + kEntry);
+    if (pos == std::string::npos) return;
+
+    list.erase(pos, kEntry.size());
+    if (!WriteStringToFile(list, kPath)) ALOGE("Failed to update %s", kPath.c_str());
+}
+
 int main(int /* argc */, char** /* argv */) {
+    dropRegistryFromSensorsList();
+
     configureRpcThreadpool(1, true);
 
     android::sp<ISensors> halProxy = new HalProxyV2_1();
