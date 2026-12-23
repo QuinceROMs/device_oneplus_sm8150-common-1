@@ -21,6 +21,3 @@ persist.arm64.memtag.system_server=off
 
 # Display
 ro.surface_flinger.has_wide_color_display=true
-
-# eBPF
-ro.bpf.kver_override=5.10.239

@@ -95,14 +95,12 @@ BOARD_RAMDISK_USE_LZ4 := true
 TARGET_KERNEL_CLANG_VERSION := r596125
 TARGET_KERNEL_LLVM_BINUTILS := 1
 TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_CONFIG := \
-    vendor/sm8150-perf_defconfig \
-    vendor/oplus.config
+TARGET_KERNEL_ADDITIONAL_FLAGS += ONEPLUS_7T_DTB=y
+TARGET_KERNEL_CONFIG := neptune_defconfig
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8150
 
-# Kernel modules - WLAN
-TARGET_MODULE_ALIASES += \
-    wlan.ko:qca_cld3_wlan.ko
+# Build Qualcomm HALs against the vendor UAPI used by the SM8150 blobs.
+override SOONG_CONFIG_lineageVarsPlugin_TARGET_KERNEL_SOURCE := $(TARGET_KERNEL_SOURCE)/uapi-4.14
 
 # Media
 TARGET_USES_ION := true
