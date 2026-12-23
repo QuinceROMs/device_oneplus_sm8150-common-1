@@ -1,0 +1,2 @@
+allow hal_tetheroffload self:netlink_route_socket nlmsg;
+allowxperm hal_tetheroffload self:netlink_route_socket nlmsg { unpriv_route_socket_nlmsgs RTM_GETLINK };

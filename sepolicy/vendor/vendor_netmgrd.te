@@ -1,2 +1,5 @@
 allow vendor_netmgrd self:capability sys_module;
+allow vendor_netmgrd self:netlink_route_socket nlmsg;
+allowxperm vendor_netmgrd self:netlink_route_socket nlmsg priv_route_socket_nlmsgs;
+allow vendor_netmgrd self:netlink_xfrm_socket nlmsg;
 dontaudit vendor_netmgrd vendor_diag_device:chr_file rw_file_perms;
