@@ -94,24 +94,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "GPUForceRailOn",
-      "Paths": ["/sys/class/kgsl/kgsl-3d0/force_rail_on"],
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUForceClkOn",
-      "Paths": ["/sys/class/kgsl/kgsl-3d0/force_clk_on"],
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "GPUIdleTimer",
       "Paths": ["/sys/class/kgsl/kgsl-3d0/idle_timer"],
       "Values": [
@@ -276,15 +258,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "EnergyAware",
-      "Paths": ["/proc/sys/kernel/sched_energy_aware"],
-      "Values": [
-        "0",
-        "1"
-      ],
-      "ResetOnInit": true
-    },
-    {
       "Name": "DisplayWakeup",
       "Paths": ["/sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/early_wakeup"],
       "Values": [
@@ -422,12 +395,6 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "EnergyAware",
-      "Duration": 5000,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
       "Duration": 5000,
       "Value": "9999999"
@@ -488,18 +455,6 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "GPUForceClkOn",
-      "Duration": 5000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "GPUForceRailOn",
-      "Duration": 5000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
       "Node": "GPUIdleTimer",
       "Duration": 5000,
       "Value": "1000"
@@ -520,12 +475,6 @@
       "PowerHint": "LAUNCH",
       "Node": "UfsClkGateEnable",
       "Duration": 5000,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "CAMERA_LAUNCH",
-      "Node": "EnergyAware",
-      "Duration": 1000,
       "Value": "0"
     },
     {
@@ -779,12 +728,6 @@
       "Node": "CameraHalCpuset",
       "Duration": 0,
       "Value": "0-5"
-    },
-    {
-      "PowerHint": "CAMERA_SHOT",
-      "Node": "EnergyAware",
-      "Duration": 1000,
-      "Value": "0"
     },
     {
       "PowerHint": "CAMERA_SHOT",
