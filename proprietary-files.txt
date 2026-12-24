@@ -1118,7 +1118,7 @@ vendor/lib64/libsnsapi.so|def6a13d1111d5a717aa775868c74bc2bea9d38f
 vendor/lib64/libsnsdiaglog.so|4bb0df67aa95bf54cbcc9820e1eeed6691389743
 vendor/lib64/libssc.so|4227be4a5f6745335341087132adad472bd03a3f
 vendor/lib64/libssc_default_listener.so
-vendor/lib64/sensors.ssc.so|e7a73f9c984f3541bf0f1677e66c3de2da71f5ac
+vendor/lib64/sensors.ssc.so|0417a3ea749e8a49a027d2ac5f7cafbe39adcdba
 vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so
 
 # Snapdragon Computer Vision Engine
