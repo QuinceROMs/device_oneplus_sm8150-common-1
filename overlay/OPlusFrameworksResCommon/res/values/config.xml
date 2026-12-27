@@ -62,6 +62,9 @@
     <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
     <integer-array name="config_availableColorModes" />
 
+    <!-- Longest time a brightness increase may take in milliseconds, 0 for no limit -->
+    <integer translatable="false" name="config_brightness_ramp_increase_max_millis">2000</integer>
+
     <!-- Slow brightness animation ramp rate in brightness units per second-->
     <integer translatable="false" name="config_brightness_ramp_rate_slow">26</integer>
 
