@@ -890,7 +890,7 @@ vendor/lib64/libqtikeymaster4.so
 
 # Listen - SoundTrigger HAL and audio service
 vendor/bin/hw/android.hardware.audio.service.msmnile|c3c0921f269d5ed5e2738a1ac968d374ca09f085
-vendor/lib/hw/sound_trigger.primary.msmnile.so|3beabe6192aebb4694b55de3016a188b75c1670f
+vendor/lib/hw/sound_trigger.primary.msmnile.so|c19c4c547e805c4f04bec1664cab8fc4d533abf3
 
 # Listen
 vendor/lib/libcapiv2svacnn.so
