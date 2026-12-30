@@ -52,7 +52,6 @@ lib_fixups: lib_fixups_user_type = {
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'libmmosal',
-        'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
 }
@@ -179,16 +178,10 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('/my_product', '/product'),
     'product/priv-app/OnePlusCamera/OnePlusCamera.apk': apktool_patch_dex('blob-patches/OnePlusCamera.patch'),
     'product/priv-app/OnePlusCameraService/OnePlusCameraService.apk': apktool_patch_dex('blob-patches/OnePlusCameraService.patch'),
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
     'system/etc/permissions/privapp-permissions-dtsxultra.xml': blob_fixup()
         .regex_replace('MODIFY_AUDIO_SETTINGS_PRIVILEGED', 'MODIFY_AUDIO_ROUTING'),
     'system_ext/framework/oplus-ims-ext.jar': blob_fixup()
         .apktool_patch('blob-patches/oplus-ims-ext.patch'),
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
-    'system_ext/priv-app/WfdService/WfdService.apk': blob_fixup()
-        .patch_file('blob-patches/WfdService.py'),
     'vendor/app/IWlanService/IWlanService.apk': blob_fixup()
         .apktool_patch('blob-patches/IWlanService-null-credentials.patch'),
     'vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service': blob_fixup()
@@ -212,11 +205,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('NXP_NFC_DEV_NODE="/dev/pn553"', 'NXP_NFC_DEV_NODE="/dev/nq-nci"')
         .regex_replace('(NXPLOG_.*_LOGLEVEL)=0x03', '\\1=0x02')
         .regex_replace('NFC_DEBUG_ENABLED=0x01', 'NFC_DEBUG_ENABLED=0x00'),
-    'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
-        .add_line_if_missing('gettid: 1'),
-    'vendor/etc/wfdconfig.xml': blob_fixup()
-        .regex_replace('<AudioStreamInSuspend>0</AudioStreamInSuspend>', '<AudioStreamInSuspend>1</AudioStreamInSuspend>')
-        .regex_replace('<HID>0</HID>', '<HID>1</HID>'),
     ('vendor/lib64/libadsprpc.so', 'vendor/lib64/libsdsprpc.so'): blob_fixup()
         .call(fix_fastrpc_close, need_tmp_dir=False),
     'vendor/lib64/libdpps.so': blob_fixup()
