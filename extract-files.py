@@ -164,7 +164,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
-    'vendor/lib64/libarcsoft_low_light_hdr.so': blob_fixup()
+    ('vendor/lib64/libarcsoft_low_light_hdr.so', 'vendor/lib64/libarcsoft_piczoom.so'): blob_fixup()
         .add_needed('libshims_arcsoft_dualcam.so'),
     'vendor/lib64/libarcsoft_super_night_raw.so': blob_fixup()
         .clear_symbol_version('remote_handle_close')
