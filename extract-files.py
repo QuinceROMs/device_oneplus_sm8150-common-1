@@ -182,6 +182,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('MODIFY_AUDIO_SETTINGS_PRIVILEGED', 'MODIFY_AUDIO_ROUTING'),
     'system_ext/framework/oplus-ims-ext.jar': blob_fixup()
         .apktool_patch('blob-patches/oplus-ims-ext.patch'),
+    'system_ext/priv-app/ims/ims.apk': blob_fixup()
+        .apktool_patch('blob-patches/ims.patch'),
     'vendor/app/IWlanService/IWlanService.apk': blob_fixup()
         .apktool_patch('blob-patches/IWlanService-null-credentials.patch'),
     'vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service': blob_fixup()
