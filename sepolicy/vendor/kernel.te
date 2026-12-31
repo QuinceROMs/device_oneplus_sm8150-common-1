@@ -1,1 +1,2 @@
 allow kernel self:{ socket qipcrtr_socket } create_socket_perms_no_ioctl;
+allow kernel { vendor_file vendor_firmware_file }:system firmware_load;
