@@ -136,7 +136,7 @@ vendor/etc/camera/goldResult_7Tpro_wt.bin|8b14b59c8c327ca2dbf6ecfa05a4e8de5c89e7
 vendor/lib64/camera/components/com.oneplus.node.bokeh.so|2c18e0010fa3411d47bc00ecd539f63f38123d13
 vendor/lib64/camera/components/com.oneplus.node.distortion.so|23677fedb3b251ff3da11095da03c9c5a576c1ae
 vendor/lib64/camera/components/com.oneplus.node.eis.so|1c3e3bf846b794a5c68be0d0160a240e5ffb4636
-vendor/lib64/camera/components/com.oneplus.node.memcpy.so|1d50a4b1196d2874771dc667a1ad476af2c356d0
+vendor/lib64/camera/components/com.oneplus.node.memcpy.so|840f483b65eb67f612ffc32f0dec8815b1cfdae2
 vendor/lib64/camera/components/com.oneplus.node.preview.so|f2a846187e9c9c75a98028411505cb24c97fbb74
 vendor/lib64/camera/components/com.oneplus.node.rtb.so|fb82f1a834d901f777e93163606adfd241f9e9b2
 vendor/lib64/camera/components/com.oneplus.node.sat.so|e2cc45b3ea96f9861f34b335e735c0ae1fb945fa
@@ -207,7 +207,7 @@ vendor/lib64/libmmcamera_faceproc.so|9f12fe5b6671fbf4183051e201bda21ed7dc5dbe
 vendor/lib64/libmmcamera_faceproc2.so|3a09ebc6d06a140327c7ca7d506e6196bf0ffe60
 vendor/lib64/libmorpho_image_refiner.so|b3b8ce5f0b45c94c1cc7015ca83499e711746030
 vendor/lib64/libmpbase.so|c8c9a6a8b6cc049e65cf13f9d8fdca3c636c7c5d
-vendor/lib64/libopcamera_native_modules.so|9e4b1b098a1caad1c3ac000f8fc01f64b04da5d0
+vendor/lib64/libopcamera_native_modules.so|c894ae72f1843ebbb5014ed0f8cf069d6a0657cf
 vendor/lib64/libswregistrationalgo.so|b924240d1a70982353fedb3cf5ddc6993e0aeb58
 vendor/lib64/libtriplecam_optical_zoom_control.so|2b3ce729bf8336bc2ca86d18956cad9e0aa784c6
 vendor/lib64/libtriplecam_video_optical_zoom.so|a3d29847ec856b39f8334f7e54d9ad083f802527
